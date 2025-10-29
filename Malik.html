@@ -1,0 +1,173 @@
+<!doctype html>
+
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VIP — S K</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background:#0b0000; /* deep black base */
+      font-family: 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+      overflow:hidden;
+      color:#fff;
+      display:flex;align-items:center;justify-content:center;
+    }/* Stage */
+.stage{
+  position:relative;
+  width:min(920px,92vw);
+  height:min(620px,78vh);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.8), inset 0 0 120px rgba(255,0,0,0.04);
+  background:linear-gradient(180deg,#120000 0%, #2b0000 60%);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+}
+
+/* Broken glass / cracked overlay (stylized) */
+.stage::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(255,0,0,0.08) 0 2%, transparent 3%),
+    linear-gradient(90deg, rgba(255,0,0,0.02) 0 20%, transparent 21%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 40px);
+  mix-blend-mode:screen;
+}
+.crack{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:conic-gradient(from 120deg at 50% 30%, rgba(255,255,255,0.02), transparent 30%);
+  opacity:0.9;mask-image:linear-gradient(transparent, rgba(0,0,0,0.6));
+}
+
+/* Disco lights */
+.light{
+  position:absolute;inset:auto -10% auto -10%;width:140%;height:140%;pointer-events:none;mix-blend-mode:screen;
+  animation:spin 12s linear infinite;
+  filter:blur(30px) contrast(1.6);
+}
+.light i{position:absolute;display:block;border-radius:50%;opacity:0.12}
+.light i:nth-child(1){width:700px;height:700px;left:10%;top:-20%;background:radial-gradient(circle at 40% 40%, #ff3b3b, transparent 30%)}
+.light i:nth-child(2){width:500px;height:500px;right:5%;top:-10%;background:radial-gradient(circle at 50% 50%, #ff9a00, transparent 30%);animation:opp 6s linear infinite}
+.light i:nth-child(3){width:600px;height:600px;left:30%;bottom:-10%;background:radial-gradient(circle at 30% 60%, #3b9cff, transparent 30%);animation:opp 8s linear infinite}
+
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes opp{from{transform:translateY(0)}to{transform:translateY(-30px)}}
+
+/* Center content */
+.content{position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;gap:18px}
+.logo{
+  font-size:120px;letter-spacing:20px;font-weight:900;color:#fff;text-shadow:0 6px 40px rgba(255,0,0,0.25),0 1px 2px rgba(0,0,0,0.6);
+  transform:skewY(-3deg) scale(1);
+  background:linear-gradient(90deg,#fff,#ff8787 40%,#ff3b3b 60%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 12px 30px rgba(255,0,0,0.12));
+}
+
+.sub{font-size:18px;opacity:0.95;color:#ffecec;letter-spacing:1px}
+
+/* Heart popup */
+.heart-wrap{position:relative}
+.heart{
+  width:120px;height:110px;position:relative;transform:scale(0);opacity:0;animation:pop 1s 0.7s ease-out forwards;
+  filter:drop-shadow(0 16px 40px rgba(255,0,0,0.28));
+}
+.heart:before,.heart:after{
+  content:'';position:absolute;left:50px;top:0;width:50px;height:80px;background:#ff2b2b;border-radius:50px 50px 0 0;transform:rotate(-45deg);transform-origin:0 100%;
+}
+.heart:after{left:0;transform:rotate(45deg);transform-origin:100% 100%}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+
+/* Center card behind text */
+.card{
+  padding:28px 40px;border-radius:16px;background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.35));backdrop-filter: blur(6px);
+  border:1px solid rgba(255,0,0,0.12);box-shadow:0 8px 40px rgba(0,0,0,0.6);
+}
+
+/* Urdu bottom text */
+.urdu{
+  position:absolute;left:16px;right:16px;bottom:18px;z-index:9;color:#ffdfe0;text-align:center;font-size:18px;line-height:1.5;white-space:pre-line;
+  text-shadow:0 6px 22px rgba(0,0,0,0.5);
+}
+
+/* Snow / Rain layer canvas */
+canvas{position:absolute;inset:0;z-index:4;pointer-events:none}
+
+/* Small animated red bars (equalizer) */
+.bars{position:absolute;bottom:24px;right:18px;display:flex;gap:6px;z-index:8}
+.bars span{width:6px;height:12px;background:#ff3b3b;border-radius:4px;animation:bar 0.8s linear infinite;opacity:0.9}
+.bars span:nth-child(2){animation-duration:0.6s;height:18px}
+.bars span:nth-child(3){animation-duration:1.1s;height:8px}
+@keyframes bar{0%{transform:scaleY(0.3)}50%{transform:scaleY(1.25)}100%{transform:scaleY(0.4)}}
+
+/* Responsive tweaks */
+@media (max-width:520px){
+  .logo{font-size:64px;letter-spacing:8px}
+  .stage{height:78vh;border-radius:12px}
+  .heart{width:86px;height:80px}
+  .sub{font-size:14px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="stage"><!-- disco lights -->
+<div class="light" aria-hidden="true">
+  <i></i><i></i><i></i>
+</div>
+
+<!-- crack texture -->
+<div class="crack" aria-hidden="true"></div>
+
+<!-- animated particles (snow & rain) -->
+<canvas id="fx"></canvas>
+
+<!-- center content -->
+<div class="content card" role="main">
+  <div class="logo">S K</div>
+  <div class="sub">jind</div>
+
+  <div class="heart-wrap">
+    <div class="heart" aria-hidden="true"></div>
+  </div>
+
+</div>
+
+<!-- little equalizer bars for vibe -->
+<div class="bars" aria-hidden="true">
+  <span></span><span></span><span></span>
+</div>
+
+<!-- Urdu lines at bottom -->
+<div class="urdu">
+
+تمہاری قدر کرتا ہوں اس پے ناز مت کرو ❤‍🩹🥹\nمجھے قتل کر دو مگر نظر انداز مت کرو ...💔🥹🩵💫 </div>
+
+  </div>  <script>
+    // Canvas effects: combined snow + rain
+    (function(){
+      const c = document.getElementById('fx');
+      const ctx = c.getContext('2d');
+      let W, H, particles=[];
+      function resize(){W=c.width = window.innerWidth;H=c.height = window.innerHeight}
+      window.addEventListener('resize',resize);resize();
+
+      // generate mixed particles
+      function make(){
+        particles = [];
+        const count = Math.floor((W*H)/45000); // density
+        for(let i=0;i<count;i++){
+          if(Math.random() < 0.55){ // snow
+            particles.push({x:Math.random()*W,y:Math.random()*H,vy:0.2+Math.random()*1.1,r:1+Math.random()*2,type:'snow',alpha:0.6+Math.random()*0.4});
+          } else { // rain
+            particles.push({x:Math.random()*W,y:Math.random()*H,vy:2.5+Math.random()*4,w:1.2, l:8+Math.random()*18,type:'rain',alpha:0.6+Math.random()*0.4});
+          }
+        }
+      }
+      make();
+      let t=0;
+      function tick(){
+        ctx.clearRect(0,0,W,H);
